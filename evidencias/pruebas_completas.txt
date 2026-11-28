@@ -14,6 +14,6 @@ test_prioridad_por_defecto (test_tareas.TestTareas.test_prioridad_por_defecto) .
 test_titulo_vacio (test_tareas.TestTareas.test_titulo_vacio) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.305s
+Ran 14 tests in 0.313s
 
 OK

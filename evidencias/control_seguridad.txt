@@ -1,0 +1,10 @@
+Control de seguridad previo a publicación
+
+- Escaneo de credenciales (tokens GitHub/Ollama y llaves privadas): sin coincidencias.
+- Datos personales: el único dato personal previsto para el informe es el encabezado literal del Lab14 solicitado por el estudiante; no se incluyen tickets reales.
+- Salida de IA: las propuestas se guardan como texto; se revisaron y no se ejecutaron ni aplicaron automáticamente.
+- MCP: solo lectura y transporte en memoria; no conectado a servicios externos.
+- Comandos: el Revisor ejecuta únicamente unittest con una lista fija de argumentos; nunca ejecuta comandos sugeridos por el modelo.
+- GitHub Actions: permiso `contents: read`; no hay tokens ni secretos escritos en el proyecto.
+- Alcance: solo el proyecto nuevo `laboratorio_lab16`; no se modificó `laboratorio_jev`.
+- Despliegue: no configurado ni realizado.

@@ -163,7 +163,7 @@
 
   With Ollama running and the requested model present, run `python multiagentes.py` once in `proponer` mode and once in `revisar` mode. Inspect all three evidence files against the MCP requirement and local test output. Do not claim successful runs if Ollama is unreachable.
 
-- [ ] **Step 6: Commit the agent workflow and traces**
+- [x] **Step 6: Commit the agent workflow and traces**
 
   Commit the tested orchestrator and genuine evidence files on `feat/prioridad`.
 
@@ -178,21 +178,21 @@
 **Interfaces:**
 - Produces: PR/push-to-main test workflow and a post-merge `paquete-lab` artifact.
 
-- [ ] **Step 1: Add the minimal workflow and ignore rules**
+- [x] **Step 1: Add the minimal workflow and ignore rules**
 
   Ignore `__pycache__/`, `*.pyc`, `.venv/`, and `.env`. Workflow must use Python 3.12; run unittest on `pull_request` and push to `main`; only after a passing push to `main`, compile `tareas.py`, copy it to `paquete/`, and upload artifact `paquete-lab`. Set `permissions: contents: read`.
 
-- [ ] **Step 2: Verify the valid local project**
+- [x] **Step 2: Verify the valid local project**
 
   Run `python -m unittest discover -s tests -v`, `python -m compileall -q tareas.py`, and `git diff --check`.
 
   Expected: tests pass, compilation succeeds, and diff check reports no whitespace errors.
 
-- [ ] **Step 3: Demonstrate rejection, then restore the valid tests**
+- [x] **Step 3: Demonstrate rejection, then restore the valid tests**
 
   Temporarily add a contradictory test asserting that `agregar([], "Tarea", "urgente")` succeeds, run tests and capture its expected failure in `evidencias/rechazo_temporal.txt`; remove that temporary test and rerun the full suite successfully.
 
-- [ ] **Step 4: Record the security review**
+- [x] **Step 4: Record the security review**
 
   Check for secrets, personal data beyond the approved report heading, unsafe shell execution, unreviewed model output, and out-of-scope files. Save the checked items and result to `evidencias/control_seguridad.txt`.
 
