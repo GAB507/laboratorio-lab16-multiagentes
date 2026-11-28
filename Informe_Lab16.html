@@ -199,12 +199,22 @@
     <p>
       El control local no encontró credenciales; el MCP no se conecta a servicios externos;
       GitHub Actions tiene solo permiso de lectura. No se configuró despliegue.
-      Ver <code>evidencias/control_seguridad.txt</code>.
+      Ver <code>evidencias/control_seguridad.txt</code> y
+      <code>evidencias/github_ci.txt</code>.
     </p>
     <table>
       <tbody>
-        <tr><th>Repositorio privado / PR</th><td class="pending">Pendiente de publicación y enlace</td></tr>
-        <tr><th>Check de GitHub Actions</th><td class="pending">Pendiente de ejecutar al abrir el PR</td></tr>
+        <tr>
+          <th>Repositorio privado / PR</th>
+          <td><a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1">PR #1 abierto</a></td>
+        </tr>
+        <tr>
+          <th>Check de GitHub Actions</th>
+          <td class="ok">
+            Run <a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128">46170717128</a>:
+            job <code>test</code> pasó; <code>delivery</code> omitido correctamente en evento PR.
+          </td>
+        </tr>
         <tr><th>Revisión cruzada y merge humano</th><td class="pending">Pendiente; no se simula ni se realiza automáticamente</td></tr>
         <tr><th>Artefacto después del merge</th><td class="pending">Pendiente del merge aprobado a <code>main</code></td></tr>
       </tbody>
@@ -222,7 +232,6 @@
       El PR, la revisión cruzada, el merge y el artefacto deben confirmarse en GitHub;
       este laboratorio no despliega a producción.
     </p>
-    <p class="small">El estado de GitHub y las evidencias pendientes se actualizarán cuando exista un PR y se complete la revisión humana.</p>
   </main>
 </body>
 </html>

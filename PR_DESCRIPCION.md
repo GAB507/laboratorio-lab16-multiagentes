@@ -38,9 +38,9 @@ Agregar prioridades `alta`, `media` y `baja` al gestor de tareas, manteniendo su
 - [x] Pruebas locales y control negativo observados.
 - [ ] Revisión cruzada por otra persona.
 - [ ] Aprobación humana y merge a `main`.
-- [ ] Confirmar el check de Actions en este PR.
+- [x] Check de Actions del PR pasó: [run 46170717128](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128).
 - [ ] Descargar `paquete-lab` después del merge.
 
 **Repositorio base:** `main`
 **Rama de cambios:** `feat/prioridad`
-**URL del PR:** se añadirá una vez creado.
+**URL del PR:** https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1

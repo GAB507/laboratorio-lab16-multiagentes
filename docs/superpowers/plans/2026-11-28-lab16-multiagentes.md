@@ -241,18 +241,18 @@
 
   Run `git status --short`, `git diff --check`, and `python -m unittest discover -s tests -v`. Confirm no `.env`, token, or generated cache is staged.
 
-- [ ] **Step 2: Commit the feature and create/publish the private remote**
+- [x] **Step 2: Commit the feature and create/publish the private remote**
 
   Commit the tested change on `feat/prioridad`; create the named private repository only if it does not already exist; push base `main` and the feature branch. Never force-push or overwrite an existing repository.
 
-- [ ] **Step 3: Open and inspect the PR**
+- [x] **Step 3: Open and inspect the PR**
 
   Create PR with base `main` and compare `feat/prioridad` using `PR_DESCRIPCION.md`. Confirm the PR is open and inspect Files changed and Checks. Fix any CI failure locally and push an update.
 
-- [ ] **Step 4: Leave human-only actions pending**
+- [x] **Step 4: Leave human-only actions pending**
 
   Do not simulate peer review or merge. Give the user the PR URL and steps to request cross-review, decide on merge, and download `paquete-lab` only after a passing merge-to-main workflow.
 
-- [ ] **Step 5: Finalize report from observed GitHub state**
+- [x] **Step 5: Finalize report from observed GitHub state**
 
   After the PR and its check exist, update the report/checklist with the actual PR URL and observed check result, then regenerate and inspect the PDF. Mark cross-review, merge, and artifact as pending until a human completes those steps; if the user later merges, record the actual delivery artifact separately.

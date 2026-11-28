@@ -15,9 +15,9 @@
 
 ## Estado de GitHub
 
-- Repositorio privado: pendiente de publicación.
-- PR `feat/prioridad` → `main`: pendiente de creación; registrar aquí su URL cuando exista.
-- Checks de Actions: pendientes de ejecución remota.
+- Repositorio privado: [laboratorio-lab16-multiagentes](https://github.com/GAB507/laboratorio-lab16-multiagentes).
+- PR `feat/prioridad` → `main`: [PR #1](https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1), abierto.
+- Check del PR: [run 46170717128](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128), `test` pasó; `delivery` se omitió correctamente porque aún no es un push a `main`.
 - Revisión cruzada y decisión de merge: responsabilidad del estudiante/pareja.
 - Artefacto `paquete-lab`: se produce solo después de un merge/push aprobado a `main`; no equivale a despliegue.
 
