@@ -196,7 +196,7 @@
 
   Check for secrets, personal data beyond the approved report heading, unsafe shell execution, unreviewed model output, and out-of-scope files. Save the checked items and result to `evidencias/control_seguridad.txt`.
 
-- [ ] **Step 5: Commit CI and verified evidence**
+- [x] **Step 5: Commit CI and verified evidence**
 
   Commit the workflow, ignore rules, and final local evidence on `feat/prioridad`.
 
@@ -212,15 +212,15 @@
 - Consumes: verified code, evidence, current PR/CI state if available.
 - Produces: editable report, PDF with exact Lab14 header data, reflection <= 200 words, and submission checklist.
 
-- [ ] **Step 1: Prepare the editable report from observed evidence**
+- [x] **Step 1: Prepare the editable report from observed evidence**
 
   Include exact header text from Lab14; title Lab16; project summary, baseline/after test result, MCP proof, trace filenames, rejection proof, security check, and reflection of no more than 200 words. Label missing live-model, PR, cross-review, CI, merge, or artifact results as pending rather than inventing them.
 
-- [ ] **Step 2: Render and inspect the PDF**
+- [x] **Step 2: Render and inspect the PDF**
 
   Generate the PDF from the editable source using an available local browser/PDF tool. Verify the PDF opens, header spelling/order matches the Lab14 PDF, and text is legible. If no local converter is available, keep the HTML and stop to request the user's preferred PDF creation method rather than fabricate a PDF.
 
-- [ ] **Step 3: Prepare PR description and checklist**
+- [x] **Step 3: Prepare PR description and checklist**
 
   Include objective, MCP requirement, evidence links, local tests, risks, and human-review checklist. Include links/URLs only after the actual PR exists.
 
