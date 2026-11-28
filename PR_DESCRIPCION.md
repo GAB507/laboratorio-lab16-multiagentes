@@ -40,7 +40,7 @@ Agregar prioridades `alta`, `media` y `baja` al gestor de tareas, manteniendo su
 - [x] Pruebas locales y control negativo observados.
 - [ ] Revisión cruzada por otra persona.
 - [ ] Aprobación humana y merge a `main`.
-- [x] Check del último commit publicado antes de estas correcciones: [run 46170961309](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170961309) (`test` pasó; `delivery` omitido en el evento PR). El commit con las correcciones requiere un nuevo check.
+- [x] Check del commit `6294ad1`: [run 46185170943](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46185170943), `test` pasó; `delivery` se omitió correctamente por ser evento PR.
 - [ ] Descargar `paquete-lab` después del merge.
 
 **Repositorio base:** `main`

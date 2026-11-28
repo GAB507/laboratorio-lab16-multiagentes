@@ -18,7 +18,7 @@
 
 - Repositorio privado: [laboratorio-lab16-multiagentes](https://github.com/GAB507/laboratorio-lab16-multiagentes).
 - PR `feat/prioridad` → `main`: [PR #1](https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1), abierto.
-- Check del último commit publicado antes de estas correcciones: [run 46170961309](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170961309), `test` pasó y `delivery` se omitió correctamente por ser evento PR. Las correcciones locales requieren un nuevo check.
+- Check del commit `6294ad1`: [run 46185170943](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46185170943), `test` pasó y `delivery` se omitió correctamente por ser evento PR.
 - Revisión cruzada y decisión de merge: responsabilidad del estudiante/pareja.
 - Protección de `main`: no disponible para este repositorio privado bajo el plan actual de GitHub; realizar revisión manual antes de cualquier merge.
 - Artefacto `paquete-lab`: se produce solo después de un merge/push aprobado a `main`; no equivale a despliegue.
