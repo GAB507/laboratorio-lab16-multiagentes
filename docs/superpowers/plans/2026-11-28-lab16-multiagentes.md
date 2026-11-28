@@ -16,6 +16,7 @@
 - Preserve `agregar(tareas, titulo)` and `pendientes(tareas)` behavior; default priority is `media`; valid values are `alta`, `media`, `baja`.
 - The MCP requirement is read-only and the model cannot write project files, choose shell commands, commit, or merge.
 - The reviewer runs only `[sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]`; never execute model-generated commands.
+- GitHub Actions must not need Ollama or MCP; keep optional SDK imports lazy and skip only live MCP integration tests when MCP is not installed.
 - Do not use real credentials, personal data beyond the Lab14 header the user requested, or production systems.
 - Report only observed model, test, PR, CI, review, merge, and artifact results; leave human-only or unavailable evidence marked pending.
 - Create the private GitHub repository `laboratorio-lab16-multiagentes` under the active account if available; open the PR but do not merge.
@@ -91,7 +92,7 @@
 
   Expected: all tests pass. Save output to `evidencias/pruebas_despues.txt`.
 
-- [ ] **Step 5: Commit the priority feature**
+- [x] **Step 5: Commit the priority feature**
 
   Commit the passing implementation and tests on `feat/prioridad`.
 
@@ -105,21 +106,21 @@
 **Interfaces:**
 - Produces: read-only MCP tool `requisito_prioridad() -> str` returning the exact specification in the design; async `leer_requisito() -> str` for the orchestrator.
 
-- [ ] **Step 1: Declare runtime dependencies**
+- [x] **Step 1: Declare runtime dependencies**
 
-  Add `ollama` and `mcp[cli]` to `requirements.txt`; install with `python -m pip install -r requirements.txt`.
+  Add `ollama` and `mcp[cli]` to `requirements.txt`. Create `.venv`, add it to `.git/info/exclude` until Task 5, then install with `.venv\Scripts\python.exe -m pip install -r requirements.txt`. Do not change global Python packages.
 
-- [ ] **Step 2: Add failing MCP tests**
+- [x] **Step 2: Add failing MCP tests**
 
-  Test that an in-memory MCP client calls `requisito_prioridad` and receives all required clauses: allowed priorities, default, invalid-value rejection, filter function, backward compatibility, and tests. Also mock an MCP error result and assert `leer_requisito()` raises `RuntimeError` instead of returning an empty/valid-looking requirement.
+  Add a dependency-free test for the exact requirement text and error-result handling. Add an in-memory MCP integration test that calls `requisito_prioridad` and checks all clauses; skip only this integration test if MCP is not installed, so GitHub Actions can test the deterministic project without MCP.
 
-- [ ] **Step 3: Implement the read-only server and client**
+- [x] **Step 3: Implement the read-only server and client**
 
-  Use the installed official MCP SDK API and in-memory transport. Handle tool errors explicitly; collect only text content. Do not add network transports or writable tools.
+  Use the installed official MCP SDK API and in-memory transport. Import the SDK lazily so deterministic CI tests can collect without MCP; handle tool errors explicitly; collect only text content. Do not add network transports or writable tools.
 
-- [ ] **Step 4: Verify MCP and save evidence**
+- [x] **Step 4: Verify MCP and save evidence**
 
-  Run `python -m unittest discover -s tests -p "test_mcp_requisitos.py" -v`.
+  Run `.venv\Scripts\python.exe -m unittest discover -s tests -p "test_mcp_requisitos.py" -v`.
 
   Expected: MCP tool call succeeds and the exact response is saved as `evidencias/mcp_requisito.txt`.
 
