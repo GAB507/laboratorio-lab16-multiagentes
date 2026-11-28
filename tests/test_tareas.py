@@ -28,6 +28,10 @@ class TestTareas(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     agregar([], "Leer", prioridad)
 
+    def test_agregar_rechaza_prioridad_no_textual(self):
+        with self.assertRaisesRegex(ValueError, "Prioridad inválida"):
+            agregar([], "Leer", [])
+
     def test_filtrar_por_prioridad_devuelve_coincidencias(self):
         tareas = [
             {"id": 1, "titulo": "A", "prioridad": "alta"},
@@ -43,6 +47,10 @@ class TestTareas(unittest.TestCase):
     def test_filtrar_por_prioridad_rechaza_valor_invalido(self):
         with self.assertRaises(ValueError):
             tareas_mod.filtrar_por_prioridad([], "urgente")
+
+    def test_filtrar_rechaza_prioridad_no_textual(self):
+        with self.assertRaisesRegex(ValueError, "Prioridad inválida"):
+            tareas_mod.filtrar_por_prioridad([], [])
 
     def test_filtrar_ignora_tarea_legacy_sin_prioridad(self):
         tareas = [

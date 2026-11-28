@@ -110,11 +110,11 @@ class TestMultiagentes(unittest.TestCase):
                 patch("multiagentes.subprocess.run", return_value=fallo) as ejecutar,
                 patch(
                     "multiagentes.consultar",
-                    return_value="La prueba falló; no aprobar.",
+                    return_value="Todas las pruebas pasaron.",
                 ) as consultar,
             ):
                 with redirect_stdout(StringIO()):
-                    asyncio.run(multiagentes.revisar())
+                    estado = asyncio.run(multiagentes.revisar())
 
             ejecutar.assert_called_once_with(
                 [
@@ -138,12 +138,26 @@ class TestMultiagentes(unittest.TestCase):
             self.assertIn("Exit code: 1", entrada_revisor)
             self.assertIn("FAILED (failures=1)", entrada_revisor)
             self.assertIn("AssertionError: prioridad inválida", entrada_revisor)
-            self.assertEqual(
-                (carpeta_evidencias / "03_revision.md").read_text(
-                    encoding="utf-8"
-                ),
-                "La prueba falló; no aprobar.",
+            self.assertEqual(estado, 1)
+            informe = (carpeta_evidencias / "03_revision.md").read_text(
+                encoding="utf-8"
             )
+            self.assertTrue(
+                informe.startswith("ESTADO REAL: PRUEBAS FALLARON (exit code 1).")
+            )
+            self.assertIn("INFORME DEL MODELO", informe)
+            self.assertIn("Todas las pruebas pasaron.", informe)
+
+    def test_main_propaga_codigo_fallido_de_revision(self):
+        def ejecutar_coroutine(coroutine):
+            coroutine.close()
+            return 1
+
+        with (
+            patch("builtins.input", return_value="revisar"),
+            patch("multiagentes.asyncio.run", side_effect=ejecutar_coroutine),
+        ):
+            self.assertEqual(multiagentes.main(), 1)
 
 
 if __name__ == "__main__":

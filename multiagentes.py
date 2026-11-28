@@ -100,21 +100,42 @@ async def revisar():
         "pruebas que no aparecen en el código.",
         evidencia,
     )
+    if pruebas.returncode:
+        estado_real = (
+            "ESTADO REAL: PRUEBAS FALLARON "
+            f"(exit code {pruebas.returncode}). No se puede aprobar."
+        )
+    else:
+        estado_real = "ESTADO REAL: PRUEBAS PASARON (exit code 0)."
+    resultado_real = (
+        f"RESULTADO REAL DE PRUEBAS:\n"
+        f"Exit code: {pruebas.returncode}\n"
+        f"stdout:\n{pruebas.stdout}\n"
+        f"stderr:\n{pruebas.stderr}"
+    )
+    informe_final = (
+        f"{estado_real}\n\n"
+        f"{resultado_real}\n\n"
+        "INFORME DEL MODELO (texto no autoritativo):\n"
+        f"{informe}"
+    )
     EVID.mkdir(exist_ok=True)
-    (EVID / "03_revision.md").write_text(informe, encoding="utf-8")
+    (EVID / "03_revision.md").write_text(informe_final, encoding="utf-8")
     print("Exit code pruebas:", pruebas.returncode)
     print("Revise evidencias/03_revision.md")
+    return pruebas.returncode
 
 
 def main():
     modo = input("Modo (proponer/revisar): ").strip()
     if modo == "proponer":
         asyncio.run(proponer())
+        return 0
     elif modo == "revisar":
-        asyncio.run(revisar())
+        return asyncio.run(revisar())
     else:
         raise SystemExit("Modo inválido. Use proponer o revisar.")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

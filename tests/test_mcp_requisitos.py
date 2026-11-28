@@ -25,6 +25,12 @@ class TestMCPRequisitos(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Falló la herramienta MCP"):
             mcp_requisitos.extraer_texto(resultado)
 
+    def test_resultado_mcp_sin_texto_se_rechaza(self):
+        resultado = SimpleNamespace(is_error=False, content=[])
+
+        with self.assertRaisesRegex(RuntimeError, "no devolvió texto"):
+            mcp_requisitos.extraer_texto(resultado)
+
     @unittest.skipUnless(
         importlib.util.find_spec("mcp"),
         "El SDK MCP solo se necesita para la prueba de integración local.",

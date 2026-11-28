@@ -174,8 +174,8 @@
       <tbody>
         <tr><td>Línea base</td><td class="ok">2 pruebas aprobadas</td><td><code>evidencias/pruebas_antes.txt</code></td></tr>
         <tr><td>Prioridades</td><td class="ok">8 pruebas aprobadas</td><td><code>evidencias/pruebas_despues.txt</code></td></tr>
-        <tr><td>Suite completa con dependencias</td><td class="ok">14 pruebas aprobadas</td><td><code>evidencias/pruebas_completas.txt</code></td></tr>
-        <tr><td>Suite sin SDK MCP</td><td class="ok">14 ejecutadas; 1 integración MCP omitida por SDK ausente</td><td>Reproducido con Python del sistema</td></tr>
+        <tr><td>Suite completa con dependencias</td><td class="ok">18 pruebas aprobadas</td><td><code>evidencias/pruebas_completas.txt</code></td></tr>
+        <tr><td>Suite sin SDK MCP</td><td class="ok">18 descubiertas; 17 aprobadas y 1 omitida (SDK MCP ausente)</td><td><code>evidencias/pruebas_ci_local.txt</code></td></tr>
         <tr><td>Rechazo de prioridad no definida</td><td class="ok">La prueba temporal falla con <code>ValueError</code>; se retiró y la suite volvió a pasar</td><td><code>evidencias/rechazo_temporal.txt</code></td></tr>
         <tr><td>Llamada real MCP en memoria</td><td class="ok">La herramienta devolvió el requisito autorizado</td><td><code>evidencias/mcp_requisito.txt</code></td></tr>
       </tbody>
@@ -193,12 +193,17 @@
       en las pruebas sugeridas y el Planificador incluyó fragmentos de código pese a su
       instrucción. El Revisor reportó exit code 0, pero dio recomendaciones generales;
       por ello se verificaron sus afirmaciones contra los archivos y las pruebas reales.
+      La revisión final encontró y corrigió tres defectos: prioridades no textuales podían
+      provocar <code>TypeError</code>, una respuesta MCP vacía se aceptaba y el informe del
+      Revisor podía ocultar un fallo real. Las pruebas nuevas cubren esos casos.
     </p>
 
     <h2>5. Seguridad y estado de GitHub</h2>
     <p>
       El control local no encontró credenciales; el MCP no se conecta a servicios externos;
-      GitHub Actions tiene solo permiso de lectura. No se configuró despliegue.
+      GitHub Actions tiene solo permiso de lectura. El repositorio se verificó privado.
+      GitHub no permite proteger la rama <code>main</code> en este repositorio privado con el
+      plan actual, así que no se hará merge automático. No se configuró despliegue.
       Ver <code>evidencias/control_seguridad.txt</code> y
       <code>evidencias/github_ci.txt</code>.
     </p>
@@ -210,9 +215,11 @@
         </tr>
         <tr>
           <th>Check de GitHub Actions</th>
-          <td class="ok">
-            Run <a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128">46170717128</a>:
-            job <code>test</code> pasó; <code>delivery</code> omitido correctamente en evento PR.
+          <td>
+            <a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170961309">Run 46170961309</a>
+            sobre el último commit publicado antes de estas correcciones:
+            <code>test</code> pasó y <code>delivery</code> se omitió correctamente en evento PR.
+            Las correcciones locales requieren un nuevo check al publicarse.
           </td>
         </tr>
         <tr><th>Revisión cruzada y merge humano</th><td class="pending">Pendiente; no se simula ni se realiza automáticamente</td></tr>

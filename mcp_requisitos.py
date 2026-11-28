@@ -23,13 +23,20 @@ def extraer_texto(resultado: Any) -> str:
     if resultado.is_error:
         raise RuntimeError("Falló la herramienta MCP")
 
+    bloques = resultado.content
+    if not bloques:
+        raise RuntimeError("La herramienta MCP no devolvió texto")
+
     from mcp.types import TextContent
 
-    return "\n".join(
+    texto = "\n".join(
         bloque.text
-        for bloque in resultado.content
+        for bloque in bloques
         if isinstance(bloque, TextContent)
     )
+    if not texto.strip():
+        raise RuntimeError("La herramienta MCP no devolvió texto")
+    return texto
 
 
 def crear_servidor():

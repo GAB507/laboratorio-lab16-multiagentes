@@ -16,21 +16,23 @@ Agregar prioridades `alta`, `media` y `baja` al gestor de tareas, manteniendo su
 - Revisor: [evidencias/03_revision.md](evidencias/03_revision.md)
 - Línea base: [evidencias/pruebas_antes.txt](evidencias/pruebas_antes.txt)
 - Pruebas finales locales: [evidencias/pruebas_completas.txt](evidencias/pruebas_completas.txt)
+- Pruebas sin SDK MCP (equivalentes al runner): [evidencias/pruebas_ci_local.txt](evidencias/pruebas_ci_local.txt)
 - Rechazo de prioridad inválida: [evidencias/rechazo_temporal.txt](evidencias/rechazo_temporal.txt)
 - Seguridad: [evidencias/control_seguridad.txt](evidencias/control_seguridad.txt)
 
 ## Pruebas
 
-- `python -m unittest discover -s tests -v` — 14 pruebas aprobadas con las dependencias locales.
-- Ejecución con Python del sistema sin MCP — 14 pruebas descubiertas; se omite únicamente la integración MCP porque el runner no requiere ese SDK.
-- `python -m compileall -q tareas.py` — correcto.
-- `git diff --check` — correcto.
+- `python -m unittest discover -s tests -v` — 18 pruebas aprobadas con las dependencias locales.
+- Ejecución con Python del sistema sin MCP — 18 pruebas descubiertas; 17 aprobadas y se omite la integración MCP porque el runner no requiere ese SDK.
+- `python -m compileall -q tareas.py mcp_requisitos.py multiagentes.py` — correcto.
+- `git diff --check` del árbol local — correcto. La comparación del PR conserva espacios finales en `01_plan.md` y `02_propuesta.md` para no alterar las trazas originales del LLM.
 
 ## Seguridad y riesgos
 
 - MCP es de solo lectura y en memoria; las salidas del LLM son texto y no se ejecutan.
 - El modelo local produjo sugerencias incompletas; se verificaron contra las pruebas y no se aplicaron automáticamente.
 - Actions tiene `contents: read`; el job `delivery` solo empaqueta luego de un push aprobado a `main`. No hay despliegue.
+- El plan de GitHub no permite configurar protección de `main` para este repositorio privado; se requiere disciplina de revisión humana y no se hará merge automáticamente.
 
 ## Revisión humana
 
@@ -38,7 +40,7 @@ Agregar prioridades `alta`, `media` y `baja` al gestor de tareas, manteniendo su
 - [x] Pruebas locales y control negativo observados.
 - [ ] Revisión cruzada por otra persona.
 - [ ] Aprobación humana y merge a `main`.
-- [x] Check de Actions del PR pasó: [run 46170717128](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128).
+- [x] Check del último commit publicado antes de estas correcciones: [run 46170961309](https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170961309) (`test` pasó; `delivery` omitido en el evento PR). El commit con las correcciones requiere un nuevo check.
 - [ ] Descargar `paquete-lab` después del merge.
 
 **Repositorio base:** `main`

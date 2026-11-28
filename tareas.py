@@ -1,12 +1,16 @@
 PRIORIDADES_VALIDAS = {"alta", "media", "baja"}
 
 
+def _validar_prioridad(prioridad):
+    if not isinstance(prioridad, str) or prioridad not in PRIORIDADES_VALIDAS:
+        raise ValueError("Prioridad inválida")
+
+
 def agregar(tareas, titulo, prioridad="media"):
     titulo = titulo.strip()
     if not titulo:
         raise ValueError("Título obligatorio")
-    if prioridad not in PRIORIDADES_VALIDAS:
-        raise ValueError("Prioridad inválida")
+    _validar_prioridad(prioridad)
     tarea = {
         "id": len(tareas) + 1,
         "titulo": titulo,
@@ -21,8 +25,7 @@ def pendientes(tareas):
 
 
 def filtrar_por_prioridad(tareas, prioridad):
-    if prioridad not in PRIORIDADES_VALIDAS:
-        raise ValueError("Prioridad inválida")
+    _validar_prioridad(prioridad)
     return [
         tarea for tarea in tareas
         if tarea.get("prioridad") == prioridad

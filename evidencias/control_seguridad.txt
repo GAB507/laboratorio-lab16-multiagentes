@@ -8,3 +8,5 @@ Control de seguridad previo a publicación
 - GitHub Actions: permiso `contents: read`; no hay tokens ni secretos escritos en el proyecto.
 - Alcance: solo el proyecto nuevo `laboratorio_lab16`; no se modificó `laboratorio_jev`.
 - Despliegue: no configurado ni realizado.
+- Repositorio GitHub verificado como privado y PR #1 abierto.
+- No se pudo consultar/configurar protección de `main`: GitHub respondió que el plan actual requiere actualizar a Pro o publicar el repositorio. No se hará merge automáticamente; la revisión y decisión humanas siguen siendo necesarias.
