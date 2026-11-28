@@ -224,7 +224,7 @@
 
   Include objective, MCP requirement, evidence links, local tests, risks, and human-review checklist. Include links/URLs only after the actual PR exists.
 
-- [ ] **Step 4: Commit the report source and submission checklist**
+- [x] **Step 4: Commit the report source and submission checklist**
 
   Commit the editable report, PDF, PR description, and checklist on `feat/prioridad`.
 
@@ -237,7 +237,7 @@
 - Consumes: passing local project and evidence.
 - Produces: private GitHub repository, `main`, `feat/prioridad`, open PR, and observed CI status.
 
-- [ ] **Step 1: Verify contents before publication**
+- [x] **Step 1: Verify contents before publication**
 
   Run `git status --short`, `git diff --check`, and `python -m unittest discover -s tests -v`. Confirm no `.env`, token, or generated cache is staged.
 
