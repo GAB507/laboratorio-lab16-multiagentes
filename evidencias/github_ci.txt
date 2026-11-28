@@ -1,0 +1,11 @@
+Evidencia de GitHub Actions
+
+Repositorio: https://github.com/GAB507/laboratorio-lab16-multiagentes
+Pull Request: https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1
+Workflow run: https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46170717128
+Evento: pull_request
+Workflow: Pruebas y entrega
+Job test: success
+Job delivery: skipped como corresponde; se ejecuta solo en push a main después de aprobar las pruebas.
+
+La revisión humana cruzada, el merge y la descarga del artefacto permanecen pendientes.

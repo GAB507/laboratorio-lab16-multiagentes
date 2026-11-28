@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab16 - Flujo colaborativo de tres agentes con MCP</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 17mm 18mm;
+    }
+    :root {
+      color-scheme: light;
+      --blue: #2869a6;
+      --blue-light: #eaf5fc;
+      --ink: #202b38;
+      --muted: #586879;
+      --line: #cbd5df;
+      --green: #176b48;
+      --amber: #8b5c00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 900px;
+      color: var(--ink);
+      font: 10.5pt/1.42 Arial, Helvetica, sans-serif;
+    }
+    .heading {
+      margin-bottom: 9mm;
+      text-align: center;
+    }
+    .university, .faculty {
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .university { font-size: 15pt; }
+    .faculty { margin-top: 2mm; font-size: 13pt; }
+    .student-details {
+      margin: 7mm 0 5mm;
+      font-size: 12pt;
+      line-height: 1.52;
+    }
+    h1 {
+      margin: 7mm 0 0;
+      font-size: 17pt;
+      line-height: 1.25;
+    }
+    h2 {
+      margin: 7mm 0 3mm;
+      padding-left: 3mm;
+      border-left: 4px solid var(--blue);
+      color: var(--blue);
+      font-size: 14pt;
+      line-height: 1.25;
+      break-after: avoid;
+    }
+    h3 {
+      margin: 4mm 0 2mm;
+      font-size: 11pt;
+      break-after: avoid;
+    }
+    p { margin: 2mm 0; }
+    ul { margin: 2mm 0 3mm; padding-left: 6mm; }
+    li { margin: 1mm 0; }
+    .summary, .note {
+      padding: 4mm;
+      border: 1px solid #9bc9e6;
+      border-radius: 3mm;
+      background: var(--blue-light);
+    }
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 2mm;
+      margin: 4mm 0;
+    }
+    .node {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      min-height: 17mm;
+      padding: 2mm;
+      border: 1px solid #748494;
+      border-radius: 2mm;
+      text-align: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+    }
+    .arrow {
+      align-self: center;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    table {
+      width: 100%;
+      margin: 3mm 0;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+    }
+    th, td {
+      padding: 2.3mm;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #edf2f6; }
+    .ok { color: var(--green); font-weight: 700; }
+    .pending { color: var(--amber); font-weight: 700; }
+    code {
+      padding: 0.3mm 1mm;
+      border-radius: 1mm;
+      background: #f1f4f7;
+      font: 9pt Consolas, "Courier New", monospace;
+    }
+    .reflection { border-left: 3px solid var(--blue); padding-left: 4mm; }
+    .small { color: var(--muted); font-size: 9pt; }
+    .page-break { break-before: page; }
+    @media screen {
+      body { padding: 14mm 16mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="heading">
+    <p class="university">UNIVERSIDAD TECNOLÓGICA DE PANAMÁ</p>
+    <p class="faculty">FACULTAD DE INGENIERÍA DE SISTEMAS COMPUTACIONALES</p>
+    <div class="student-details">
+      Facilitador: Regis Rivera<br>
+      Asignatura: Topicos Especiales 2<br>
+      Grupo: 1GS-242<br>
+      Estudiante: Gabriel Cubilla<br>
+      Cedula: 4-777-2220
+    </div>
+    <h1>Lab16 - Flujo colaborativo de tres agentes con MCP</h1>
+  </header>
+
+  <main>
+    <h2>1. Objetivo y flujo</h2>
+    <div class="summary">
+      Construir un gestor de tareas con prioridades e integrar tres roles separados
+      (Planificador, Implementador y Revisor). El requisito se obtiene mediante una
+      herramienta MCP de solo lectura. El código se valida localmente y con CI; la
+      entrega genera un artefacto después del merge, sin desplegar a producción.
+    </div>
+    <div class="flow" aria-label="Flujo del laboratorio">
+      <div class="node">Requisito<br>MCP</div><span class="arrow">→</span>
+      <div class="node">Planificador<br>01_plan.md</div><span class="arrow">→</span>
+      <div class="node">Implementador<br>02_propuesta.md</div><span class="arrow">→</span>
+      <div class="node">Aplicación y pruebas<br>humanas</div><span class="arrow">→</span>
+      <div class="node">Revisor<br>03_revision.md</div><span class="arrow">→</span>
+      <div class="node">PR y CI<br>GitHub</div>
+    </div>
+
+    <h2>2. Requisito y aplicación</h2>
+    <p>La herramienta MCP devuelve la especificación aprobada:</p>
+    <div class="note">
+      Agregar prioridad alta, media o baja; por defecto media. Rechazar otra prioridad
+      con <code>ValueError</code>. Crear <code>filtrar_por_prioridad(tareas, prioridad)</code>.
+      Conservar <code>agregar(tareas, titulo)</code> y <code>pendientes(tareas)</code>.
+      Agregar pruebas válidas, inválidas y de regresión.
+    </div>
+    <ul>
+      <li><code>tareas.py</code>: valida títulos y prioridades; permite filtrar y conserva la API anterior.</li>
+      <li><code>mcp_requisitos.py</code>: servidor MCP de solo lectura y cliente en memoria.</li>
+      <li><code>multiagentes.py</code>: tres roles; las respuestas se guardan como texto y no ejecutan ni aplican cambios.</li>
+      <li><code>.github/workflows/ci.yml</code>: pruebas en PR y push a <code>main</code>; empaqueta <code>paquete-lab</code> tras un push aprobado a <code>main</code>.</li>
+    </ul>
+
+    <h2>3. Pruebas y evidencias locales</h2>
+    <table>
+      <thead><tr><th>Evidencia</th><th>Resultado observado</th><th>Archivo</th></tr></thead>
+      <tbody>
+        <tr><td>Línea base</td><td class="ok">2 pruebas aprobadas</td><td><code>evidencias/pruebas_antes.txt</code></td></tr>
+        <tr><td>Prioridades</td><td class="ok">8 pruebas aprobadas</td><td><code>evidencias/pruebas_despues.txt</code></td></tr>
+        <tr><td>Suite completa con dependencias</td><td class="ok">18 pruebas aprobadas</td><td><code>evidencias/pruebas_completas.txt</code></td></tr>
+        <tr><td>Suite sin SDK MCP</td><td class="ok">18 descubiertas; 17 aprobadas y 1 omitida (SDK MCP ausente)</td><td><code>evidencias/pruebas_ci_local.txt</code></td></tr>
+        <tr><td>Rechazo de prioridad no definida</td><td class="ok">La prueba temporal falla con <code>ValueError</code>; se retiró y la suite volvió a pasar</td><td><code>evidencias/rechazo_temporal.txt</code></td></tr>
+        <tr><td>Llamada real MCP en memoria</td><td class="ok">La herramienta devolvió el requisito autorizado</td><td><code>evidencias/mcp_requisito.txt</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Trazas de los agentes</h2>
+    <ul>
+      <li><code>evidencias/01_plan.md</code> — Planificador.</li>
+      <li><code>evidencias/02_propuesta.md</code> — Implementador.</li>
+      <li><code>evidencias/03_revision.md</code> — Revisor y resultado de pruebas.</li>
+    </ul>
+    <p>
+      Las trazas se generaron con Ollama y <code>qwen-coder-1.5b:latest</code>.
+      La propuesta no se aplicó automáticamente. Al revisarla se encontraron omisiones
+      en las pruebas sugeridas y el Planificador incluyó fragmentos de código pese a su
+      instrucción. El Revisor reportó exit code 0, pero dio recomendaciones generales;
+      por ello se verificaron sus afirmaciones contra los archivos y las pruebas reales.
+      La revisión final encontró y corrigió tres defectos: prioridades no textuales podían
+      provocar <code>TypeError</code>, una respuesta MCP vacía se aceptaba y el informe del
+      Revisor podía ocultar un fallo real. Las pruebas nuevas cubren esos casos.
+    </p>
+
+    <h2>5. Seguridad y estado de GitHub</h2>
+    <p>
+      El control local no encontró credenciales; el MCP no se conecta a servicios externos;
+      GitHub Actions tiene solo permiso de lectura. El repositorio se verificó privado.
+      GitHub no permite proteger la rama <code>main</code> en este repositorio privado con el
+      plan actual, así que no se hará merge automático. No se configuró despliegue.
+      Ver <code>evidencias/control_seguridad.txt</code> y
+      <code>evidencias/github_ci.txt</code>.
+    </p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Repositorio privado / PR</th>
+          <td><a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/pull/1">PR #1 abierto</a></td>
+        </tr>
+        <tr>
+          <th>Check de GitHub Actions</th>
+          <td>
+            <a href="https://github.com/GAB507/laboratorio-lab16-multiagentes/actions/runs/46185170943">Run 46185170943</a>
+            para el commit <code>6294ad1</code>: <code>test</code> pasó;
+            <code>delivery</code> se omitió correctamente en evento PR.
+          </td>
+        </tr>
+        <tr><th>Revisión cruzada y merge humano</th><td class="pending">Pendiente; no se simula ni se realiza automáticamente</td></tr>
+        <tr><th>Artefacto después del merge</th><td class="pending">Pendiente del merge aprobado a <code>main</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>6. Reflexión (menos de 200 palabras)</h2>
+    <p class="reflection">
+      El Planificador organizó los criterios a partir del requisito que MCP entregó en
+      modo de solo lectura. El Implementador produjo una propuesta textual y el Revisor
+      recibió el código y el resultado real de las pruebas. La persona verificó MCP,
+      revisó las sugerencias —que contenían omisiones— y solo aceptó comportamiento
+      comprobado; ningún agente escribió código ni ejecutó comandos sugeridos. CI queda
+      configurado para probar el PR y empaquetar después del merge. Una prueba verde no
+      garantiza que el requisito semántico sea correcto ni que el sistema sea seguro.
+      El PR, la revisión cruzada, el merge y el artefacto deben confirmarse en GitHub;
+      este laboratorio no despliega a producción.
+    </p>
+  </main>
+</body>
+</html>
