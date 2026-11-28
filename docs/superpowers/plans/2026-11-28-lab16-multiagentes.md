@@ -41,21 +41,21 @@
 **Interfaces:**
 - Produces: `agregar(tareas, titulo)` and `pendientes(tareas)` exactly as the Lab16 starter code specifies; two passing baseline tests.
 
-- [ ] **Step 1: Create the starter application and two baseline tests**
+- [x] **Step 1: Create the starter application and two baseline tests**
 
   Copy the PDF's starter implementations of `agregar(tareas, titulo)` and `pendientes(tareas)` into `tareas.py`. Add `test_agregar` asserting the first task has `id == 1` and `test_titulo_vacio` asserting `agregar([], "   ")` raises `ValueError`.
 
-- [ ] **Step 2: Run and capture the baseline**
+- [x] **Step 2: Run and capture the baseline**
 
   Run from `laboratorio_lab16/`: `python -m unittest discover -s tests -v`
 
   Expected: 2 tests pass. Save the complete console output to `evidencias/pruebas_antes.txt`.
 
-- [ ] **Step 3: Create the local Git base**
+- [x] **Step 3: Create the local Git base**
 
   Initialize Git inside `laboratorio_lab16/`, commit only the starter application and baseline tests as the base commit, name the base branch `main`, then create and switch to `feat/prioridad`.
 
-- [ ] **Step 4: Verify the baseline commit and branch**
+- [x] **Step 4: Verify the baseline commit and branch**
 
   Run `git status --short --branch` and `git log -1 --oneline`.
 
@@ -71,21 +71,21 @@
 - Consumes: baseline `agregar(tareas, titulo)` and `pendientes(tareas)`.
 - Produces: `agregar(tareas, titulo, prioridad="media")`, `filtrar_por_prioridad(tareas, prioridad)`, and regression-compatible `pendientes(tareas)`.
 
-- [ ] **Step 1: Add failing tests**
+- [x] **Step 1: Add failing tests**
 
   Add tests asserting: default priority is `media`; all three valid priorities are stored; an unsupported or uppercase priority raises `ValueError`; `filtrar_por_prioridad` returns only matching tasks; an invalid filter priority raises `ValueError`; a legacy task without `prioridad` is ignored without crashing. Retain the two baseline tests.
 
-- [ ] **Step 2: Run tests and verify the new cases fail**
+- [x] **Step 2: Run tests and verify the new cases fail**
 
   Run `python -m unittest discover -s tests -v`.
 
   Expected: baseline tests pass and new priority tests fail before implementation.
 
-- [ ] **Step 3: Implement the minimum priority behavior**
+- [x] **Step 3: Implement the minimum priority behavior**
 
   Extend `agregar` with optional `prioridad="media"`, validate against exactly `{"alta", "media", "baja"}`, store the value in each task, and implement `filtrar_por_prioridad` with the same validation. Do not change `pendientes`.
 
-- [ ] **Step 4: Run tests and save after-evidence**
+- [x] **Step 4: Run tests and save after-evidence**
 
   Run `python -m unittest discover -s tests -v`.
 
