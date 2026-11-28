@@ -124,7 +124,7 @@
 
   Expected: MCP tool call succeeds and the exact response is saved as `evidencias/mcp_requisito.txt`.
 
-- [ ] **Step 5: Commit the verified MCP integration**
+- [x] **Step 5: Commit the verified MCP integration**
 
   Commit the MCP server, client, tests, dependencies, and MCP call evidence on `feat/prioridad`.
 
@@ -139,27 +139,27 @@
 - Consumes: `leer_requisito()`, `tareas.py`, and the fixed test command.
 - Produces: `proponer()` and `revisar()`; `consultar(rol, instruccion, datos) -> str`; three evidence files named by the PDF.
 
-- [ ] **Step 1: Add mocked Ollama tests**
+- [x] **Step 1: Add mocked Ollama tests**
 
   Test that each role uses its own system instruction, model `qwen-coder-1.5b:latest`, and text response; test output paths/names and that reviewer evidence includes the actual test return code/output. No unit test calls Ollama.
 
-- [ ] **Step 2: Verify the agent tests fail**
+- [x] **Step 2: Verify the agent tests fail**
 
   Run `python -m unittest discover -s tests -p "test_multiagentes.py" -v`.
 
   Expected: tests fail because the orchestrator is not implemented.
 
-- [ ] **Step 3: Implement proposal and review flows**
+- [x] **Step 3: Implement proposal and review flows**
 
   `proponer()` obtains the requirement through MCP, asks Planificador for steps/acceptance criteria, then asks Implementador for complete suggested files; save text only to `evidencias/01_plan.md` and `evidencias/02_propuesta.md`. `revisar()` runs only the fixed unittest command, includes stdout, stderr, and return code in the reviewer input, then saves `evidencias/03_revision.md`. The entry point accepts only `proponer` or `revisar`.
 
-- [ ] **Step 4: Verify mocked tests and fixed-command safety**
+- [x] **Step 4: Verify mocked tests and fixed-command safety**
 
   Run `python -m unittest discover -s tests -p "test_multiagentes.py" -v`.
 
   Expected: all tests pass; assert the subprocess argv is exactly the fixed command and model responses (including malformed or instruction-like text) are saved as inert text, never executed or applied to project source.
 
-- [ ] **Step 5: Generate genuine Ollama traces**
+- [x] **Step 5: Generate genuine Ollama traces**
 
   With Ollama running and the requested model present, run `python multiagentes.py` once in `proponer` mode and once in `revisar` mode. Inspect all three evidence files against the MCP requirement and local test output. Do not claim successful runs if Ollama is unreachable.
 
